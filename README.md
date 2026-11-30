@@ -2,7 +2,7 @@
 
 Site vitrine pour un restaurant de quartier, avec carte filtrable et réservation de table en ligne.
 
-**[Voir le site en ligne](URL_EN_LIGNE)**
+**[Voir le site en ligne](https://demo-restaurant-lime.vercel.app)**
 
 > Site de démonstration : « Le Galet » est une entreprise fictive. L'adresse, le téléphone, le chef et les avis sont inventés, et aucune réservation n'est réellement enregistrée.
 
