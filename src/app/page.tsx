@@ -99,7 +99,7 @@ export default function Home() {
       <main id="top">
         {/* Héros */}
         <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink text-cream">
-          <Image src={photos.salle.src} alt="" fill priority sizes="100vw" className="-z-10 object-cover" />
+          <Image src={photos.salle.src} alt="" fill loading="eager" fetchPriority="low" sizes="100vw" quality={55} className="-z-10 object-cover" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/60 to-ink/30" aria-hidden="true" />
           <div className="mx-auto w-full max-w-7xl px-5 pt-28 pb-12 md:px-8 md:pt-36 md:pb-14">
             <div className="flex max-w-4xl flex-col gap-7">

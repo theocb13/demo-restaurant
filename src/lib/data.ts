@@ -59,10 +59,10 @@ export const photos = {
     page: "https://unsplash.com/photos/rustic-cafe-interior-with-wooden-furniture-xhKG01FN2uk",
   },
   plancha: {
-    src: u("photo-1600699899970-b1c9fadd8f9e"),
-    alt: "Poisson grillé et salade de légumes sur une assiette blanche",
-    credit: "Alex Teixeira",
-    page: "https://unsplash.com/photos/grilled-fish-with-vegetable-salad-on-white-ceramic-plate-N8-bMqUMS8g",
+    src: u("photo-1777891257657-d142af8928da"),
+    alt: "Poisson entier grillé, servi avec une salsa de légumes frais",
+    credit: "Husien Bisky",
+    page: "https://unsplash.com/photos/whole-grilled-fish-with-fresh-salsa-on-a-plate-g8CdCjiVJ44",
   },
   sardines: {
     src: u("photo-1534121222821-9e2e2936f059"),
