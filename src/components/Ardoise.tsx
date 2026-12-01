@@ -20,12 +20,12 @@ export default function Ardoise() {
       <p className="chalk mt-1 text-center text-5xl md:text-6xl">L&apos;ardoise</p>
       <svg aria-hidden="true" viewBox="0 0 200 12" className="mx-auto mt-2 h-3 w-40 text-white/60"><path d="M2 8 C 50 2, 150 12, 198 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
 
-      <dl className="mt-8 flex flex-col gap-5 text-center">
-        <div>
+      <div className="mt-8 flex flex-col gap-5 text-center">
+        <dl>
           <dt className="smallcaps text-[0.65rem] text-white/55">Pêche du jour · arrivée de la criée à {day.criee}</dt>
           <dd className="chalk mt-1 text-3xl md:text-4xl">{day.peche}, à la plancha</dd>
-        </div>
-        <div className="grid gap-5 border-t border-dashed border-white/20 pt-5 md:grid-cols-3">
+        </dl>
+        <dl className="grid gap-5 border-t border-dashed border-white/20 pt-5 md:grid-cols-3">
           {[
             ["Entrée", day.entree],
             ["Plat", day.plat],
@@ -36,8 +36,8 @@ export default function Ardoise() {
               <dd className="chalk mt-1 text-2xl leading-tight">{v}</dd>
             </div>
           ))}
-        </div>
-      </dl>
+        </dl>
+      </div>
 
       <p className="mt-8 flex flex-col items-center gap-x-6 gap-y-1 border-t border-dashed border-white/20 pt-5 text-white/80 sm:flex-row sm:justify-center">
         <span><span className="chalk text-2xl">{lunchMenu.options[0].price} €</span><span className="ml-2 text-sm text-white/60">{lunchMenu.options[0].label.toLowerCase()}</span></span>

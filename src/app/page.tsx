@@ -187,7 +187,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <p className="mt-10 text-center text-sm text-ecume/50">Avis fictifs, rédigés pour la démonstration.</p>
+          <p className="mt-10 text-center text-sm text-ecume/70">Avis fictifs, rédigés pour la démonstration.</p>
         </section>
 
         {/* Réservation */}
@@ -278,7 +278,7 @@ export default function Home() {
                   {openingHours.map((o) => (
                     <tr key={o.day} className="border-b border-laiton/15">
                       <th scope="row" className="py-3 text-left font-display text-2xl font-normal">{o.day}</th>
-                      <td className={`py-3 text-right text-[15px] tabular-nums ${o.services.length ? "" : "text-ecume/50"}`}>{serviceText(o.dow)}</td>
+                      <td className={`py-3 text-right text-[15px] tabular-nums ${o.services.length ? "" : "text-ecume/70"}`}>{serviceText(o.dow)}</td>
                     </tr>
                   ))}
                 </tbody>
