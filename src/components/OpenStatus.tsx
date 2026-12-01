@@ -23,10 +23,10 @@ function nextService(dow: number, minutes: number) {
 
 export default function OpenStatus({ tone = "light" }: { tone?: "light" | "dark" }) {
   const now = useParisNow();
-  const base = tone === "dark" ? "bg-cream/95 text-ink" : "bg-white text-ink border border-ink/10";
+  const base = tone === "dark" ? "border border-laiton/50 text-ecume" : "border border-ink/15 text-ink";
 
   if (!now) {
-    return <span className={`inline-flex min-h-9 w-fit items-center rounded-full px-4 py-2 text-sm font-semibold ${base}`}>Service midi et soir</span>;
+    return <span className={`inline-flex min-h-9 w-fit items-center px-4 py-2 smallcaps !tracking-[0.18em] ${base}`}>Service midi et soir</span>;
   }
 
   const services = openingHours.find((o) => o.dow === now.dow)?.services ?? [];
@@ -34,7 +34,7 @@ export default function OpenStatus({ tone = "light" }: { tone?: "light" | "dark"
   const lastOrders = current && toMin(current.hours[1]) - now.minutes <= 45;
 
   return (
-    <span role="status" className={`inline-flex min-h-9 w-fit items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ${base}`}>
+    <span role="status" className={`inline-flex min-h-9 w-fit items-center gap-2 px-4 py-2 smallcaps !tracking-[0.18em] ${base}`}>
       <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${current ? (lastOrders ? "bg-amber-500" : "bg-green-600") : "bg-red-600"}`} />
       {current
         ? lastOrders

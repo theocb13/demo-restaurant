@@ -4,21 +4,22 @@ import "./globals.css";
 import { photos, resto } from "@/lib/data";
 
 // Polices auto-hébergées et préchargées, avec une police de secours aux mêmes dimensions (pas de décalage au chargement).
-const inter = localFont({
-  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
-  variable: "--font-inter",
+// Polices auto-hébergées et préchargées : Cormorant Garamond (titres) et Jost (texte, capitales espacées).
+const jost = localFont({
+  src: "../../node_modules/@fontsource-variable/jost/files/jost-latin-wght-normal.woff2",
+  variable: "--font-jost",
   weight: "100 900",
   display: "swap",
 });
-const playfair = localFont({
+const cormorant = localFont({
   src: [
-    { path: "../../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2", style: "normal" },
-    { path: "../../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2", style: "italic" },
+    { path: "../../node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2", style: "normal" },
+    { path: "../../node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2", style: "italic" },
   ],
-  variable: "--font-playfair",
-  weight: "400 900",
+  variable: "--font-cormorant",
+  weight: "300 700",
   display: "swap",
-  fallback: ["Georgia", "serif"],
+  fallback: ["Garamond", "Georgia", "serif"],
 });
 
 const title = `${resto.name} — Bistrot méditerranéen au Mourillon, Toulon (site de démonstration)`;
@@ -47,12 +48,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#17201e",
+  themeColor: "#0c1a1d",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${inter.variable} ${playfair.variable} antialiased`}>
+    <html lang="fr" className={`${jost.variable} ${cormorant.variable} antialiased`}>
       <body className="min-h-screen">{children}</body>
     </html>
   );

@@ -114,6 +114,7 @@ export type Dish = {
   desc: string;
   price: number;
   tags?: ("végé" | "sans gluten" | "signature")[];
+  pairing?: string;
 };
 
 export type MenuSection = {
@@ -129,11 +130,11 @@ export const menu: MenuSection[] = [
     label: "Entrées",
     intro: "À partager ou non, pour ouvrir l'appétit.",
     dishes: [
-      { name: "Panisses dorées", desc: "Frites de pois chiche, aïoli maison au citron", price: 8, tags: ["végé", "sans gluten"] },
-      { name: "Tartare de daurade", desc: "Agrumes, fenouil croquant, huile d'olive de la Crau", price: 14, tags: ["sans gluten"] },
-      { name: "Burrata & tomates anciennes", desc: "Basilic, pignons torréfiés, vinaigre de figue", price: 13, tags: ["végé"] },
-      { name: "Sardines marinées et grillées", desc: "Citron, ail, thym frais, pain grillé", price: 14, tags: ["signature"] },
-      { name: "Soupe de poissons de roche", desc: "Rouille, croûtons aillés, gruyère", price: 12 },
+      { name: "Panisses dorées", desc: "Frites de pois chiche, aïoli maison au citron", price: 8, tags: ["végé", "sans gluten"], pairing: "Côtes de Provence blanc" },
+      { name: "Tartare de daurade", desc: "Agrumes, fenouil croquant, huile d'olive de la Crau", price: 14, tags: ["sans gluten"], pairing: "Cassis blanc, iodé et salin" },
+      { name: "Burrata & tomates anciennes", desc: "Basilic, pignons torréfiés, vinaigre de figue", price: 13, tags: ["végé"], pairing: "Bandol rosé" },
+      { name: "Sardines marinées et grillées", desc: "Citron, ail, thym frais, pain grillé", price: 14, tags: ["signature"], pairing: "Bandol rosé" },
+      { name: "Soupe de poissons de roche", desc: "Rouille, croûtons aillés, gruyère", price: 12, pairing: "Bandol rosé, servi frais" },
     ],
   },
   {
@@ -141,11 +142,11 @@ export const menu: MenuSection[] = [
     label: "Plats",
     intro: "Le poisson arrive chaque matin du port, la carte suit la pêche.",
     dishes: [
-      { name: "Pêche du jour à la plancha", desc: "Légumes du marché rôtis, sauce vierge", price: 26, tags: ["sans gluten", "signature"] },
-      { name: "Poulpe grillé de Méditerranée", desc: "Pommes grenaille, sauce vierge aux câpres", price: 24, tags: ["sans gluten", "signature"] },
-      { name: "Risotto aux encornets", desc: "Encre de seiche, citron confit, persillade", price: 22 },
-      { name: "Épaule d'agneau confite 7 heures", desc: "Pois chiches au cumin, jus au thym", price: 24, tags: ["sans gluten"] },
-      { name: "Linguine aux légumes du soleil", desc: "Courgette, poivron, tomate séchée, pistou", price: 18, tags: ["végé"] },
+      { name: "Pêche du jour à la plancha", desc: "Légumes du marché rôtis, sauce vierge", price: 26, tags: ["sans gluten", "signature"], pairing: "Côtes de Provence blanc" },
+      { name: "Poulpe grillé de Méditerranée", desc: "Pommes grenaille, sauce vierge aux câpres", price: 24, tags: ["sans gluten", "signature"], pairing: "Bandol rosé de gastronomie" },
+      { name: "Risotto aux encornets", desc: "Encre de seiche, citron confit, persillade", price: 22, pairing: "Cassis blanc" },
+      { name: "Épaule d'agneau confite 7 heures", desc: "Pois chiches au cumin, jus au thym", price: 24, tags: ["sans gluten"], pairing: "Bandol rouge, mourvèdre" },
+      { name: "Linguine aux légumes du soleil", desc: "Courgette, poivron, tomate séchée, pistou", price: 18, tags: ["végé"], pairing: "Coteaux varois rouge, léger" },
     ],
   },
   {
@@ -153,10 +154,10 @@ export const menu: MenuSection[] = [
     label: "Desserts",
     intro: "Faits maison, comme tout le reste.",
     dishes: [
-      { name: "Tarte au citron de Menton", desc: "Meringue brûlée minute", price: 9, tags: ["signature"] },
-      { name: "Fiadone corse", desc: "Brocciu, zeste d'orange, coulis de fruits rouges", price: 8, tags: ["sans gluten"] },
-      { name: "Mousse au chocolat noir", desc: "Huile d'olive et fleur de sel", price: 8, tags: ["sans gluten"] },
-      { name: "Assiette de fromages", desc: "Sélection de la fromagerie du marché", price: 10 },
+      { name: "Tarte au citron de Menton", desc: "Meringue brûlée minute", price: 9, tags: ["signature"], pairing: "Muscat de Beaumes-de-Venise" },
+      { name: "Fiadone corse", desc: "Brocciu, zeste d'orange, coulis de fruits rouges", price: 8, tags: ["sans gluten"], pairing: "Muscat du Cap Corse" },
+      { name: "Mousse au chocolat noir", desc: "Huile d'olive et fleur de sel", price: 8, tags: ["sans gluten"], pairing: "Banyuls rimage" },
+      { name: "Assiette de fromages", desc: "Sélection de la fromagerie du marché", price: 10, pairing: "Bandol rouge" },
     ],
   },
   {
@@ -171,6 +172,17 @@ export const menu: MenuSection[] = [
     ],
   },
 ];
+
+// L'ardoise change chaque jour (0 = dimanche).
+export const ardoise: Record<number, { peche: string; criee: string; entree: string; plat: string; dessert: string }> = {
+  0: { peche: "Loup de ligne", criee: "7 h 45", entree: "Tartinade de poivrons grillés", plat: "Aïoli du dimanche", dessert: "Tarte fine aux pommes" },
+  1: { peche: "—", criee: "—", entree: "—", plat: "—", dessert: "—" },
+  2: { peche: "Daurade royale", criee: "7 h 40", entree: "Velouté de potimarron, noisettes", plat: "Encornets farcis à la sétoise", dessert: "Riz au lait, caramel beurre salé" },
+  3: { peche: "Pageot rouge", criee: "7 h 35", entree: "Poireaux vinaigrette, œuf mimosa", plat: "Bourride de lotte", dessert: "Crème caramel" },
+  4: { peche: "Sar commun", criee: "7 h 50", entree: "Salade de pois chiches, harissa douce", plat: "Daube provençale", dessert: "Navettes & café gourmand" },
+  5: { peche: "Rouget de roche", criee: "7 h 30", entree: "Accras de morue, sauce chien", plat: "Bouillabaisse du Galet", dessert: "Baba au rhum ambré" },
+  6: { peche: "Saint-Pierre", criee: "7 h 20", entree: "Carpaccio de poulpe", plat: "Pieds-paquets à l'ancienne", dessert: "Profiteroles, chocolat chaud" },
+};
 
 export const lunchMenu = {
   title: "Formule du midi",

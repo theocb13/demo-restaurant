@@ -57,7 +57,7 @@ function icsHref(date: Date, time: string, covers: number) {
   return `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}`;
 }
 
-const field = "w-full rounded-xl border border-ink/15 bg-cream px-4 py-3 text-base font-normal";
+const field = "w-full rounded-sm border border-ink/20 bg-white/60 px-4 py-3 text-base font-normal";
 
 export default function TableBooking() {
   const today = useToday();
@@ -116,12 +116,12 @@ export default function TableBooking() {
 
   if (done && covers && date && time) {
     return (
-      <div className="rounded-[2rem] bg-white p-8 md:p-12" role="status" aria-live="polite">
+      <div className="rounded-sm bg-cream p-8 text-ink md:p-12" role="status" aria-live="polite">
         <div className="mx-auto flex max-w-xl flex-col items-center gap-5 text-center">
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-sea text-white">
             <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
           </span>
-          <h3 className="font-display text-3xl font-semibold md:text-4xl">À très vite, {form.name.split(" ")[0]} !</h3>
+          <h3 className="font-display text-4xl font-medium italic md:text-5xl">À très vite, {form.name.split(" ")[0]} !</h3>
           <p className="text-lg leading-relaxed text-muted">
             Table pour <strong className="text-ink">{covers} {covers > 1 ? "personnes" : "personne"}</strong> le{" "}
             <strong className="text-ink">{longFmt.format(date)}</strong> à <strong className="text-ink">{fmtTime(time)}</strong>
@@ -141,14 +141,14 @@ export default function TableBooking() {
               Nouvelle réservation
             </button>
           </div>
-          <p className="rounded-xl bg-sand px-4 py-3 text-sm text-muted">Démonstration : aucune réservation n&apos;a été envoyée.</p>
+          <p className="rounded-sm bg-sand px-4 py-3 text-sm text-muted">Démonstration : aucune réservation n&apos;a été envoyée.</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="rounded-[2rem] bg-white p-5 md:p-10">
+    <div className="rounded-sm bg-cream p-5 text-ink md:p-10">
       <ol className="mb-8 grid grid-cols-4 gap-2" aria-label="Étapes de la réservation">
         {labels.map((label, i) => {
           const n = (i + 1) as Step;
@@ -168,7 +168,7 @@ export default function TableBooking() {
 
       {step === 1 && (
         <fieldset>
-          <legend className="mb-5 font-display text-2xl font-semibold md:text-3xl">Combien serez-vous ?</legend>
+          <legend className="mb-5 font-display text-3xl font-medium italic md:text-4xl">Combien serez-vous ?</legend>
           <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
             {Array.from({ length: MAX_COVERS }, (_, i) => i + 1).map((n) => (
               <button
@@ -181,7 +181,7 @@ export default function TableBooking() {
                   setTime(null);
                   setStep(2);
                 }}
-                className={`flex min-h-16 flex-col items-center justify-center rounded-xl border font-display text-2xl font-semibold transition-colors hover:border-sea ${
+                className={`flex min-h-16 flex-col items-center justify-center rounded-sm border font-display text-2xl font-semibold transition-colors hover:border-sea ${
                   covers === n ? "border-sea bg-sea text-white" : "border-ink/10"
                 }`}
               >
@@ -198,7 +198,7 @@ export default function TableBooking() {
 
       {step === 2 && (
         <fieldset>
-          <legend className="mb-1 font-display text-2xl font-semibold md:text-3xl">Quel jour ?</legend>
+          <legend className="mb-1 font-display text-3xl font-medium italic md:text-4xl">Quel jour ?</legend>
           <p className="mb-5 text-muted">Table pour {covers} · fermé le lundi, et le dimanche soir</p>
           {days.length === 0 ? (
             <p className="text-muted">Chargement du calendrier…</p>
@@ -218,7 +218,7 @@ export default function TableBooking() {
                       setService(null);
                       setStep(3);
                     }}
-                    className={`flex min-h-16 flex-col items-center justify-center rounded-xl border px-2 py-3 transition-colors hover:border-sea ${
+                    className={`flex min-h-16 flex-col items-center justify-center rounded-sm border px-2 py-3 transition-colors hover:border-sea ${
                       selected ? "border-sea bg-sea text-white" : "border-ink/10"
                     }`}
                   >
@@ -234,10 +234,10 @@ export default function TableBooking() {
 
       {step === 3 && date && (
         <fieldset>
-          <legend className="mb-1 font-display text-2xl font-semibold md:text-3xl">À quelle heure ?</legend>
+          <legend className="mb-1 font-display text-3xl font-medium italic md:text-4xl">À quelle heure ?</legend>
           <p className="mb-6 text-muted first-letter:uppercase">{longFmt.format(date)} · table pour {covers}</p>
           {services.every((s) => s.slots.every((x) => x.taken)) ? (
-            <p className="rounded-xl bg-sand/70 px-5 py-4 text-muted">
+            <p className="rounded-sm bg-sand/70 px-5 py-4 text-muted">
               Complet ce jour-là pour {covers} {covers! > 1 ? "personnes" : "personne"}. Essayez une autre date, ou appelez-nous au{" "}
               <a href={resto.phoneHref} className="font-semibold text-ink underline">{resto.phone}</a> : il reste parfois une table au comptoir.
             </p>
@@ -246,7 +246,7 @@ export default function TableBooking() {
               {services.map((s) => (
                 <div key={s.id}>
                   <p className="mb-3 flex items-baseline justify-between gap-4 border-b border-ink/10 pb-2">
-                    <span className="font-display text-xl font-semibold">{s.label}</span>
+                    <span className="font-display text-2xl italic">{s.label}</span>
                     <span className="text-sm text-muted">{fmtTime(s.hours[0])} – {fmtTime(s.hours[1])}</span>
                   </p>
                   {s.slots.length === 0 ? (
@@ -265,7 +265,7 @@ export default function TableBooking() {
                             setService(s.id);
                             setStep(4);
                           }}
-                          className={`min-h-12 rounded-xl border px-2 py-3 font-medium tabular-nums transition-colors ${
+                          className={`min-h-12 rounded-sm border px-2 py-3 font-medium tabular-nums transition-colors ${
                             x.taken
                               ? "cursor-not-allowed border-transparent bg-sand/60 text-muted line-through"
                               : time === x.time
@@ -294,7 +294,7 @@ export default function TableBooking() {
           className="grid gap-8 lg:grid-cols-[1fr_340px]"
         >
           <fieldset className="flex flex-col gap-5">
-            <legend className="mb-1 font-display text-2xl font-semibold md:text-3xl">Vos coordonnées</legend>
+            <legend className="mb-1 font-display text-3xl font-medium italic md:text-4xl">Vos coordonnées</legend>
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="flex flex-col gap-2 text-sm font-medium">
                 Prénom et nom
@@ -352,8 +352,8 @@ export default function TableBooking() {
             <p className="text-xs leading-relaxed text-muted">Vos coordonnées servent uniquement à gérer votre réservation. Démonstration : rien n&apos;est envoyé.</p>
           </fieldset>
 
-          <aside className="flex flex-col gap-4 self-start rounded-2xl bg-cream p-6 lg:sticky lg:top-24" aria-label="Récapitulatif">
-            <p className="text-sm font-semibold tracking-wide text-sea uppercase">Votre table</p>
+          <aside className="flex flex-col gap-4 self-start rounded-sm border border-ink/10 bg-sand/50 p-6 lg:sticky lg:top-24" aria-label="Récapitulatif">
+            <p className="smallcaps text-sea">Votre table</p>
             <dl className="flex flex-col gap-3 text-[15px]">
               <div className="flex justify-between gap-4"><dt className="text-muted">Couverts</dt><dd className="font-medium">{covers}</dd></div>
               <div className="flex justify-between gap-4"><dt className="text-muted">Date</dt><dd className="text-right font-medium first-letter:uppercase">{longFmt.format(date)}</dd></div>

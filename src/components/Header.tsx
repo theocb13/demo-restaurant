@@ -3,20 +3,23 @@
 import { useEffect, useState } from "react";
 import { resto } from "@/lib/data";
 
-const links = [
+const left = [
+  { href: "#ardoise", label: "L'ardoise" },
   { href: "#carte", label: "La carte" },
-  { href: "#cuisine", label: "La cuisine" },
-  { href: "#avis", label: "Avis" },
+  { href: "#histoire", label: "L'histoire" },
+];
+const right = [
   { href: "#groupes", label: "Groupes" },
-  { href: "#infos", label: "Accès & horaires" },
+  { href: "#infos", label: "Venir" },
 ];
 
+// En-tête symétrique : liens de part et d'autre du nom, centré comme une enseigne.
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 60);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -29,80 +32,53 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const solid = scrolled || open;
+  const link = "smallcaps relative py-2 text-ecume/85 transition-colors hover:text-laiton";
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,color] duration-300 ${
-        solid ? "bg-cream/95 text-ink shadow-[0_1px_0_rgb(23_32_30/0.08)] backdrop-blur" : "bg-transparent text-cream"
-      }`}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 md:px-8">
-        <a href="#top" className="flex items-center gap-3">
-          <span
-            aria-hidden="true"
-            className={`flex h-10 w-10 items-center justify-center rounded-full border font-display text-lg italic transition-colors ${
-              solid ? "border-ink/20" : "border-cream/40"
-            }`}
-          >
-            G
-          </span>
-          <span className="flex flex-col leading-none">
-            <span className="font-display text-xl font-semibold tracking-tight md:text-2xl">{resto.name}</span>
-            <span className={`mt-1 text-[11px] tracking-[0.2em] uppercase ${solid ? "text-muted" : "text-cream/80"}`}>
-              Bistrot · {resto.district}
-            </span>
-          </span>
-        </a>
-
-        <nav aria-label="Navigation principale" className="hidden items-center gap-8 text-[15px] font-medium lg:flex">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="relative py-1 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform hover:after:scale-x-100"
-            >
-              {l.label}
-            </a>
+    <header className={`fixed inset-x-0 top-0 z-40 transition-[background-color,border-color] duration-500 ${scrolled || open ? "border-b border-laiton/25 bg-nuit/95 backdrop-blur" : "border-b border-transparent"}`}>
+      <div className="mx-auto grid h-18 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 md:h-20 md:px-8">
+        <nav aria-label="Navigation principale" className="hidden gap-8 lg:flex">
+          {left.map((l) => (
+            <a key={l.href} href={l.href} className={link}>{l.label}</a>
           ))}
-          <a href="#reserver" className={`rounded-full px-5 py-3 transition-colors ${solid ? "bg-ink text-cream hover:bg-sea" : "bg-cream text-ink hover:bg-sand"}`}>
-            Réserver une table
-          </a>
         </nav>
-
         <button
           type="button"
-          className={`flex h-11 w-11 items-center justify-center rounded-full border lg:hidden ${solid ? "border-ink/15" : "border-cream/40"}`}
+          className="smallcaps flex min-h-11 items-center gap-3 justify-self-start text-ecume lg:hidden"
           aria-expanded={open}
           aria-controls="menu-mobile"
-          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
           onClick={() => setOpen((v) => !v)}
         >
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 8h16M4 16h16" />}
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+            {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M3 8h18M3 16h18" />}
           </svg>
+          <span className="sr-only">{open ? "Fermer le menu" : "Ouvrir le menu"}</span>
         </button>
+
+        <a href="#top" className="flex flex-col items-center text-ecume" aria-label={`${resto.name}, retour en haut de page`}>
+          <span className="serif text-3xl italic md:text-[2.4rem]">Le Galet</span>
+          <span className="smallcaps -mt-0.5 hidden text-[0.55rem] text-laiton sm:block">Bistrot · Le Mourillon</span>
+        </a>
+
+        <div className="flex items-center justify-end gap-8">
+          {right.map((l) => (
+            <a key={l.href} href={l.href} className={`${link} hidden lg:inline`}>{l.label}</a>
+          ))}
+          <a href="#reserver" className="smallcaps inline-flex min-h-11 items-center border border-laiton px-4 text-laiton transition-colors hover:bg-laiton hover:text-nuit md:px-5">
+            Réserver
+          </a>
+        </div>
       </div>
 
       {open && (
-        <nav id="menu-mobile" aria-label="Navigation mobile" className="h-[calc(100dvh-4.5rem)] overflow-y-auto bg-cream px-5 pt-4 pb-10 lg:hidden">
-          <ul className="flex flex-col border-t border-ink/10">
-            {links.map((l, i) => (
-              <li key={l.href} className="rise border-b border-ink/10" style={{ animationDelay: `${i * 50}ms` }}>
-                <a href={l.href} onClick={() => setOpen(false)} className="flex items-center justify-between py-5 font-display text-3xl">
-                  {l.label}
-                  <span aria-hidden="true" className="text-xl text-sea">→</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a href="#reserver" onClick={() => setOpen(false)} className="mt-8 block rounded-full bg-sea px-5 py-4 text-center text-lg font-semibold text-white">
-            Réserver une table
-          </a>
-          <div className="mt-8 flex flex-col gap-1 text-muted">
-            <a href={resto.phoneHref} className="text-lg font-semibold text-ink">{resto.phone}</a>
-            <span>{resto.address}</span>
-          </div>
+        <nav id="menu-mobile" aria-label="Navigation mobile" className="fade-up flex h-[calc(100dvh-4.5rem)] flex-col items-center justify-center gap-2 bg-nuit text-center lg:hidden">
+          {[...left, ...right, { href: "#reserver", label: "Réserver une table" }].map((l) => (
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="serif py-2 text-5xl italic hover:text-laiton">
+              {l.label}
+            </a>
+          ))}
+          <p className="ornament mt-8 w-40" aria-hidden="true">◆</p>
+          <a href={resto.phoneHref} className="smallcaps mt-6 text-laiton">{resto.phone}</a>
         </nav>
       )}
     </header>
