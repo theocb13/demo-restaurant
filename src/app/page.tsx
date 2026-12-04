@@ -305,7 +305,7 @@ export default function Home() {
           </nav>
           <div className="mt-6 flex w-full flex-col gap-4 border-t border-laiton/15 py-8 text-left text-sm text-ecume/65 md:flex-row md:items-center md:justify-between">
             <p>
-              <strong className="font-medium text-ecume">Site de démonstration réalisé par Théo</strong>, développeur web freelance. Le Galet est une entreprise fictive : adresse, téléphone et avis sont inventés.
+              <strong className="font-medium text-ecume">Site de démonstration réalisé par <a href="https://theo-dev-silk.vercel.app" className="underline underline-offset-4">Théo</a></strong>, développeur web freelance. Le Galet est une entreprise fictive : adresse, téléphone et avis sont inventés.
             </p>
             <Link href="/mentions-legales" className="shrink-0 underline underline-offset-4 hover:text-ecume">Mentions légales</Link>
           </div>
@@ -327,9 +327,9 @@ export default function Home() {
         <a href="#reserver" className="smallcaps flex min-h-14 items-center justify-center bg-laiton text-nuit">Réserver</a>
       </div>
 
-      <p className="smallcaps fixed bottom-4 left-4 z-30 hidden border border-laiton/40 bg-nuit/90 px-3 py-2 text-[0.6rem] text-ecume md:block">
+      <a href="https://theo-dev-silk.vercel.app" className="smallcaps fixed bottom-4 left-4 z-30 hidden border border-laiton/40 bg-nuit/90 px-3 py-2 text-[0.6rem] text-ecume md:block hover:underline">
         Démo · site réalisé par Théo
-      </p>
+      </a>
     </>
   );
 }

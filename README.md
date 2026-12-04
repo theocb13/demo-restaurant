@@ -56,4 +56,4 @@ Photos : [Unsplash](https://unsplash.com) (licence Unsplash). Les photographes s
 
 ## Auteur
 
-Conçu et développé par **Théo**, développeur web freelance à Toulon : [https://theo-dev-silk.vercel.app](https://theo-dev-silk.vercel.app).
+Conçu et développé par **Théo**, développeur web freelance à Marseille : [https://theo-dev-silk.vercel.app](https://theo-dev-silk.vercel.app).
